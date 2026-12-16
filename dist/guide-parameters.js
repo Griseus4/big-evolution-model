@@ -1,18 +1,15 @@
-import {CARE_GENE_FIELDS} from './care-settings.js';
 /** Именованные привязки пособия. Читают только принятые настройки;
  * отсутствующее значение не подменяется настройкой нового мира. */
-import {PHYSIOLOGY_FIELDS,BODY_GENE_FIELDS} from './physiology-settings.js';
 import {RULES} from './evolution.js';
 import {REPRODUCTION_DEFAULTS,reproductionProfile} from './reproduction.js';
 import {guideSourceUrl} from './project-guide-search.js';
 
 export const GUIDE_PARAMETERS=Object.freeze({
- ...Object.fromEntries([['physiology',PHYSIOLOGY_FIELDS],['bodyGenes',CARE_GENE_FIELDS]].flatMap(([group,fields])=>Object.entries(fields).map(([key,f])=>[group+'.'+key,{label:f.label,unit:f.unit,file:key==='tCarry'?'care-settings.js':'physiology-settings.js',symbol:key==='tCarry'?'CARE_GENE_FIELDS':group==='physiology'?'PHYSIOLOGY_FIELDS':'BODY_GENE_FIELDS',default:()=>f.value,read:s=>s[group]?.[key]}]))),
- digestionTime:{label:'Прежняя модель: усвоение одной порции',unit:'Т',file:'model-rules.js',symbol:'validateDigestionTime',default:()=>RULES.foodEnergy/RULES.digestionRate,read:s=>s.digestionTime},
- maturity:{label:'Прежняя модель: возраст начала родов',unit:'Т',file:'reproduction.js',symbol:'reproductionProfile',default:()=>REPRODUCTION_DEFAULTS.maturity,read:s=>s.reproduction?.maturity},
- birthEnergy:{label:'Прежняя модель: энергия для начала родов',unit:'',file:'reproduction.js',symbol:'reproductionProfile',default:()=>REPRODUCTION_DEFAULTS.energy,read:s=>s.reproduction?.energy},
- birthHealth:{label:'Прежняя модель: здоровье для начала родов',unit:'',file:'reproduction.js',symbol:'reproductionProfile',default:()=>REPRODUCTION_DEFAULTS.health,read:s=>s.reproduction?.health},
- birthInterval:{label:'Прежняя модель: интервал после родов',unit:'Т',file:'reproduction.js',symbol:'reproductionProfile',default:()=>REPRODUCTION_DEFAULTS.birthInterval,read:s=>s.reproduction?.birthInterval},
+ digestionTime:{label:'Усвоение одной порции',unit:'Т',file:'model-rules.js',symbol:'validateDigestionTime',default:()=>RULES.foodEnergy/RULES.digestionRate,read:s=>s.digestionTime},
+ maturity:{label:'Возраст начала родов',unit:'Т',file:'reproduction.js',symbol:'reproductionProfile',default:()=>REPRODUCTION_DEFAULTS.maturity,read:s=>s.reproduction?.maturity},
+ birthEnergy:{label:'Энергия для начала родов',unit:'',file:'reproduction.js',symbol:'reproductionProfile',default:()=>REPRODUCTION_DEFAULTS.energy,read:s=>s.reproduction?.energy},
+ birthHealth:{label:'Здоровье для начала родов',unit:'',file:'reproduction.js',symbol:'reproductionProfile',default:()=>REPRODUCTION_DEFAULTS.health,read:s=>s.reproduction?.health},
+ birthInterval:{label:'Интервал после родов',unit:'Т',file:'reproduction.js',symbol:'reproductionProfile',default:()=>REPRODUCTION_DEFAULTS.birthInterval,read:s=>s.reproduction?.birthInterval},
 });
 const format=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:4});
 export function guideParameterValue(key,settings=null){
@@ -20,7 +17,6 @@ export function guideParameterValue(key,settings=null){
  let accepted=settings;
  // Старые профили мира тоже имеют явный ID; объект с пропусками не дополняем.
  if(typeof settings?.reproduction==='string')accepted={...settings,reproduction:reproductionProfile(settings.reproduction)};
- if(accepted?.physiology&&!key.includes('.'))return null;
  const n=accepted===null?spec.default():spec.read(accepted);
  return typeof n==='number'&&Number.isFinite(n)?n:null;
 }

@@ -1,5 +1,3 @@
-import {parallelPhysiologyCognition} from './physiology-cognition.js';
-import {advancePhysiologyBodies} from './physiology-world.js';
 import {validateCognitionCosts} from './cognition-result-validation.js';
 import {SUBSTEPS} from './action-timing.js';
 import {brainCostProfile} from './brain-cost.js';
@@ -27,7 +25,7 @@ class Endpoint{
  }
  close(error){if(this.pending){clearTimeout(this.pending.timer);this.pending.reject(error);this.pending=null;}return this.worker.terminate();}
 }
-function mirrorBrain(b){return {...(b.care?{care:true}:{}),physiology:b.physiology,costProfile:b.costProfile,traits:b.traits,controllerType:b.controllerType,temporal:b.temporal,dual:b.dual,lastDecisionSubtick:b.lastDecisionSubtick,position:b.position,facing:b.facing,updates:b.updates,feelingTotal:b.feelingTotal,feelingSamples:b.feelingSamples,wellbeing:b.wellbeing,memory:new Map(),longMemory:new Map()};}
+function mirrorBrain(b){return {costProfile:b.costProfile,traits:b.traits,controllerType:b.controllerType,temporal:b.temporal,dual:b.dual,lastDecisionSubtick:b.lastDecisionSubtick,position:b.position,facing:b.facing,updates:b.updates,feelingTotal:b.feelingTotal,feelingSamples:b.feelingSamples,wellbeing:b.wellbeing,memory:new Map(),longMemory:new Map()};}
 export class ParallelWorld{
  constructor(world,{workers=4,createWorker=()=>new Worker(new URL('./cognition-worker.js',import.meta.url),{type:'module'}),timeout=30000}={}){
   if(!world.temporal)throw new Error('Параллельный расчёт поддерживает модель v13.');
@@ -64,7 +62,6 @@ export class ParallelWorld{
  reserve(l,count){if(l.input&&l.capacity>=count)return;let capacity=Math.max(8,l.capacity);while(capacity<count)capacity*=2;l.capacity=capacity;l.input=new Float64Array(capacity*INPUT_WIDTH);l.selections=new Int16Array(capacity);}
  removed(a){const index=this.owners.get(a.id);if(index===undefined)return;this.lanes[index].removed.push({id:a.id,feeling:{feelingTotal:a.brain.feelingTotal,feelingSamples:a.brain.feelingSamples,wellbeing:a.brain.wellbeing}});if(a!==this.retained)this.owners.delete(a.id);}
  async cognition(priming){
-  if(this.world.physiology)return parallelPhysiologyCognition(this,mirrorBrain);
   const w=this.world,packStart=performance.now();
   prepareTemporalBoundary(w);
   this.batch++;
@@ -119,7 +116,6 @@ export class ParallelWorld{
   this.ensureOpen();if(this.busy)throw new Error('Шаг мира уже выполняется.');this.busy=true;
   try{
    const w=this.world;if(!w.agents.length)return;
-   if(w.physiology){for(let i=0;i<SUBSTEPS&&w.agents.length;i++){await this.cognition();advancePhysiologyBodies(w,a=>this.removed(a));finishTemporal(w);}return;}
    if(!w._primed){await this.cognition(true);w._primed=true;}
    if(!w.agents.length){finishTemporal(w);return;}
    for(let i=0;i<SUBSTEPS&&w.agents.length;i++){advanceTemporalBodies(w,a=>this.removed(a));await this.cognition(false);finishTemporal(w);}
@@ -128,13 +124,7 @@ export class ParallelWorld{
  async sync(agents){
   this.ensureOpen();if(this.busy)throw new Error('Снимок доступен только после полного шага.');const start=performance.now(),groups=this.lanes.map(()=>[]),lookup=new Map();
   for(const a of agents){const index=this.owners.get(a.id);if(index!==undefined){groups[index].push(a.id);lookup.set(a.id,a);}}
-  await Promise.all(groups.map(async(ids,i)=>{if(!ids.length)return;const snapshots=await this.lanes[i].endpoint.call('snapshot',{ids});for(const s of snapshots){const a=lookup.get(s.id);
-   // В новой фазовой модели тело может завершить движение ПОСЛЕ последней
-   // оценки. Координатор владеет навигацией; снимок владельца не откатывает её.
-   if(this.world.physiology)for(const key of ['position','facing','lastDecisionSubtick','feelingTotal','feelingSamples','wellbeing'])s.brain[key]=a.brain[key];
-   if(this.world.physiology&&!a.alive)s.brain.pending=null;
-   a.brain=s.brain;a.lastDecision=s.lastDecision;a._cells=s.cells;
-  }}));this.metrics.snapshotMs+=performance.now()-start;
+  await Promise.all(groups.map(async(ids,i)=>{if(!ids.length)return;const snapshots=await this.lanes[i].endpoint.call('snapshot',{ids});for(const s of snapshots){const a=lookup.get(s.id);a.brain=s.brain;a.lastDecision=s.lastDecision;a._cells=s.cells;}}));this.metrics.snapshotMs+=performance.now()-start;
  }
  async syncAll(){await this.sync(this.world.agents);}
  async syncAgent(agent){if(agent)await this.sync([agent]);}

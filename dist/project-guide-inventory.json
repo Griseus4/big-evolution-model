@@ -1,7 +1,7 @@
 {
   "format": "big-evolution-guide-inventory",
   "version": 1,
-  "modelVersion": "0.59.0",
+  "modelVersion": "0.56.2",
   "files": [
     {
       "path": ".github/workflows/pages.yml",
@@ -108,10 +108,6 @@
       "kind": "app"
     },
     {
-      "path": "dist/body-physiology.js",
-      "kind": "app"
-    },
-    {
       "path": "dist/brain-controller.js",
       "kind": "app"
     },
@@ -168,22 +164,6 @@
       "kind": "app"
     },
     {
-      "path": "dist/care-actions.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/care-brain-layout.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/care-inputs.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/care-settings.js",
-      "kind": "app"
-    },
-    {
       "path": "dist/catalogue-expression-client.js",
       "kind": "app"
     },
@@ -213,10 +193,6 @@
     },
     {
       "path": "dist/chart-update-state.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/child-care.js",
       "kind": "app"
     },
     {
@@ -281,10 +257,6 @@
     },
     {
       "path": "dist/deferred-control.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/digestion.js",
       "kind": "app"
     },
     {
@@ -448,10 +420,6 @@
       "kind": "app"
     },
     {
-      "path": "dist/food-resources.js",
-      "kind": "app"
-    },
-    {
       "path": "dist/food-settings.js",
       "kind": "app"
     },
@@ -493,10 +461,6 @@
     },
     {
       "path": "dist/guide-audit-topics.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/guide-child-care-text.js",
       "kind": "app"
     },
     {
@@ -565,14 +529,6 @@
     },
     {
       "path": "dist/guide-parameters.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/guide-physiology-text.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/guide-physiology-topics.js",
       "kind": "app"
     },
     {
@@ -724,10 +680,6 @@
       "kind": "app"
     },
     {
-      "path": "dist/numeric-mutation.js",
-      "kind": "app"
-    },
-    {
       "path": "dist/numeric-rules.js",
       "kind": "app"
     },
@@ -776,75 +728,11 @@
       "kind": "app"
     },
     {
-      "path": "dist/physiology-actions.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-brain-layout.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-budget.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-checks.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-cognition.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-help.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-inputs.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-invariants.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-metrics.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-preview.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-save.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-settings-ui.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-settings.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-statistics.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/physiology-world.js",
-      "kind": "app"
-    },
-    {
       "path": "dist/policy-layout.js",
       "kind": "app"
     },
     {
       "path": "dist/population-statistics.js",
-      "kind": "app"
-    },
-    {
-      "path": "dist/pregnancy.js",
       "kind": "app"
     },
     {
@@ -1112,19 +1000,11 @@
       "kind": "tests"
     },
     {
-      "path": "tests/budget-pregnancy057.test.mjs",
-      "kind": "tests"
-    },
-    {
       "path": "tests/chart-catalogue048.test.mjs",
       "kind": "tests"
     },
     {
       "path": "tests/chart-context049.test.mjs",
-      "kind": "tests"
-    },
-    {
-      "path": "tests/child-care059.test.mjs",
       "kind": "tests"
     },
     {
@@ -1149,10 +1029,6 @@
     },
     {
       "path": "tests/digestion-experiments046.test.mjs",
-      "kind": "tests"
-    },
-    {
-      "path": "tests/digestion057.test.mjs",
       "kind": "tests"
     },
     {
@@ -1209,14 +1085,6 @@
     },
     {
       "path": "tests/food-layout.test.mjs",
-      "kind": "tests"
-    },
-    {
-      "path": "tests/food-resources057.test.mjs",
-      "kind": "tests"
-    },
-    {
-      "path": "tests/fractional-meals058.test.mjs",
       "kind": "tests"
     },
     {
@@ -1340,10 +1208,6 @@
       "kind": "tests"
     },
     {
-      "path": "tests/numeric-mutation057.test.mjs",
-      "kind": "tests"
-    },
-    {
       "path": "tests/numeric-rules0548.test.mjs",
       "kind": "tests"
     },
@@ -1361,26 +1225,6 @@
     },
     {
       "path": "tests/performance-detail.test.mjs",
-      "kind": "tests"
-    },
-    {
-      "path": "tests/physiology-integration057.test.mjs",
-      "kind": "tests"
-    },
-    {
-      "path": "tests/physiology-parallel057.test.mjs",
-      "kind": "tests"
-    },
-    {
-      "path": "tests/physiology-save057.test.mjs",
-      "kind": "tests"
-    },
-    {
-      "path": "tests/physiology-world057.test.mjs",
-      "kind": "tests"
-    },
-    {
-      "path": "tests/physiology057.test.mjs",
       "kind": "tests"
     },
     {
